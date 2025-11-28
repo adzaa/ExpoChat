@@ -1,50 +1,115 @@
-# Welcome to your Expo app 👋
+# Simple Expo Chat App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is a **React Native Expo** project using **Firebase Authentication** and **Realtime Database** to provide a simple chat functionality. Any user who registers in the app can chat with other registered users in real time.
 
-## Get started
+---
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- User registration and login with Firebase Auth
+- Real-time messaging using Firebase Realtime Database
+- List of registered users
+- Simple chat interface with messages sorted by timestamp
+- Logout functionality
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## Setup
 
-In the output, you'll find options to open the app in a
+1. **Clone the repository and install dependencies:**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+```bash
+npm install
+```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+2. **Create Firebase Configuration:**
 
-## Get a fresh project
+Create a `firebaseConfig.ts` file in the root of the project and paste your Firebase config object:
 
-When you're ready, run:
+```typescript
+import { initializeApp } from "firebase/app";
+import { getDatabase } from "firebase/database";
+import { getReactNativePersistence, initializeAuth } from "firebase/auth";
+import ReactNativeAsyncStorage from "@react-native-async-storage/async-storage";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID",
+};
+
+export const app = initializeApp(firebaseConfig);
+
+export const auth = initializeAuth(app, {
+  persistence: getReactNativePersistence(ReactNativeAsyncStorage),
+});
+
+export const db = getDatabase(app);
+```
+
+3. **Start the app:**
+
+```bash
+npx expo start
+```
+
+4. Open in Expo Go, Android emulator, or iOS simulator
+
+5. Edit files inside the `app/` directory
+
+---
+
+## Usage
+
+1. Register a new user or log in
+2. Select a user from the horizontal user list to start a chat
+3. Messages are sent and received in real-time
+4. Logout using the button in the header
+5. Messages are sorted by timestamp automatically
+
+---
+
+## Reset Project
+
+If you want a fresh project setup:
 
 ```bash
 npm run reset-project
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+This moves the starter code to `app-example` and creates a blank `app/` directory for development.
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## Project Structure
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- `app/` – Main app directory with screens and routing
+- `providers/` – React context providers for Auth and Chat
+- `components/` – Reusable UI components
+- `firebaseConfig.ts` – Firebase setup file
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## Learn More
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Expo Documentation](https://docs.expo.dev/)
+- [Firebase Documentation](https://firebase.google.com/docs)
+- [React Native Documentation](https://reactnative.dev/)
+- [Expo Router](https://docs.expo.dev/router/introduction/)
+
+---
+
+## Community
+
+- [Expo Discord](https://chat.expo.dev/)
+- [Expo GitHub](https://github.com/expo/expo)
+
+---
+
+## Created By
+
+**[Abdulah Dzankic]**  
+🌐 [Website](https://abdulah-dzankic.vercel.app/)
